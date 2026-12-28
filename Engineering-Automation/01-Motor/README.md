@@ -1,27 +1,23 @@
-# 01-Motor｜馬達規格智慧辨識（初版）
+# 01-Motor｜馬達規格智慧辨識 V1.1
 
-本模組從**檔名**擷取候選馬達規格，方便建立尺寸圖索引。這不是銘牌 OCR，也不會替代原廠型錄或工程審查。
+本模組從檔名擷取候選馬達規格，方便建立尺寸圖索引。不是銘牌 OCR，也不取代原廠型錄與工程審查。
 
 ## 支援欄位
 
-- `hp`：馬力（HP）
-- `kw`：功率（kW）
-- `voltage_v`：電壓（V）
-- `poles`：極數（例如 4P）
-- `frame`：明確標記 `FRAME`、`FR` 或 `機座` 的機座號
-- `warnings`：衝突、功率不一致或異常極數提醒
+- `brand`：從獨立品牌詞辨識 ABB、SIEMENS、MITSUBISHI／三菱、TECO／東元、TATUNG／大同、WEG。
+- `model`：只從明確的 `MODEL-`、`MODEL_`、`型號-`、`型號_` 標記擷取，不猜測無標記的字串。
+- `hp`、`kw`、`voltage_v`、`poles`、`frame`：原有馬達規格欄位。
+- `warnings`：衝突、功率不一致或異常極數提醒。
 
-未找到的欄位輸出 `null`，不猜測；HP 與 kW 同時存在時只進行一致性提示，不自動改寫。
+未找到的欄位輸出 `null`。品牌字典只是辨識別名，**不代表已驗證型號屬於該品牌**。
 
-## 使用方式
-
-在儲存庫根目錄執行：
+## 使用
 
 ```bash
-python Engineering-Automation/01-Motor/motor_recognizer.py MOTOR_100HP_75kW_440V_4P_FRAME280M.pdf
+python Engineering-Automation/01-Motor/motor_recognizer.py TECO_MODEL-AEHF-100HP_440V_4P.pdf
 ```
 
-輸出每個檔案一行 JSON，可供後續 Excel 匯入程式使用。
+輸出 JSON，供後續 Excel 索引匯入。建議用真實檔名建立品牌、型號字典並加入人工覆核欄位。
 
 ## 測試
 
@@ -29,9 +25,8 @@ python Engineering-Automation/01-Motor/motor_recognizer.py MOTOR_100HP_75kW_440V
 python -m pytest Engineering-Automation/01-Motor/tests -q
 ```
 
-## 限制與下一步
+## 限制
 
-- 僅辨識明確單位及標記，不會把未標示的數字當作規格。
-- 暫不辨識廠牌、完整型號、頻率、效率等級及原廠尺寸圖內容。
-- 尚未連接 Excel、ERP 或檔案批次掃描。
-- 後續應使用實際檔名樣本建立例外規則、信心等級與人工確認流程。
+- 不辨識無明確標記的型號；不會推測品牌與型號的對應關係。
+- 尚未整合 OCR、Excel、ERP 或檔案批次掃描。
+- 遇到多個品牌或型號時應人工確認。
