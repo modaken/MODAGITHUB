@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "brands": [
+    {"brand": "ABB", "aliases": ["ABB"], "models": []},
+    {"brand": "SIEMENS", "aliases": ["SIEMENS", "西門子"], "models": []},
+    {"brand": "MITSUBISHI", "aliases": ["MITSUBISHI", "三菱"], "models": []},
+    {"brand": "TECO", "aliases": ["TECO", "東元"], "models": []},
+    {"brand": "TATUNG", "aliases": ["TATUNG", "大同"], "models": []},
+    {"brand": "WEG", "aliases": ["WEG"], "models": []}
+  ]
+}
