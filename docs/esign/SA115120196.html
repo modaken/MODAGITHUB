@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>出貨單電子簽收｜SA115120196</title>
+  <link rel="stylesheet" href="esign.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.SHIPMENT = {
+      company: "松發電機行",
+      companyTel: "04-26392536",
+      companyFax: "04-26398755",
+      companyAddr: "台中縣龍井鄉工業路163巷23號",
+      slipNo: "SA115120196",
+      dateIso: "2026-12-31",
+      dateRoc: "115/12/31",
+      custCode: "3391",
+      custName: "順來營造股份有限公司(長笙工程有限公司)",
+      taxNo: "16325709",
+      tel: "02-28102929",
+      addr: "台北市士林區延平北路８段2巷151弄103號",
+      salesman: "陳萬來",
+      handler: "KEN（陳建宇）",
+      creator: "陳建宇",
+      untaxedAmt: 0,
+      tax: 0,
+      requirePhoto: false,
+      lines: [
+        {
+          seq: 1,
+          code: "0006",
+          name: "現場查修工資",
+          qty: 1,
+          unit: "式",
+          price: 0,
+          amt: 0,
+          note: "雷射對芯；金額依現場查修狀況候補"
+        }
+      ],
+      terms: [
+        "1. 驗收無誤後敬請簽收，退貨請於提貨日起五天內辦理。",
+        "2. 本交易為附條件買賣，在貨款未支付或未兌現前標的物之所有權仍屬賣方所有，買受人無異議同意，本公司無須經法律程序可隨時取回標的物或代物清償。"
+      ]
+    };
+  </script>
+  <script src="esign.js"></script>
+</body>
+</html>
